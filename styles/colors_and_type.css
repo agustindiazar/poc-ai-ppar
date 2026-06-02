@@ -1,0 +1,238 @@
+/* ============================================================
+   Magoya Design System · Colors + Type foundations
+   Verbatim from the official Magoya CSS (magoya.com/ai-en-campo)
+   + semantic aliases for light/dark.
+   ============================================================ */
+
+/* ============================================================
+   Fonts
+   ------------------------------------------------------------
+   Manrope (sans) — self-hosted from /fonts. Variable font is
+     preferred for weight range 200–800; individual TTFs are
+     listed as fallbacks for older renderers.
+   JetBrains Mono (mono) — loaded from Google Fonts CDN
+     (no self-hosted files supplied).
+   ============================================================ */
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../fonts/Manrope-VariableFont_wght.ttf') format('truetype-variations'),
+       url('../fonts/Manrope-VariableFont_wght.ttf') format('truetype');
+}
+/* Static-axis fallbacks (used by browsers that don't pick the variable axis) */
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 200; font-display: swap; src: url('../fonts/Manrope-ExtraLight.ttf') format('truetype'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 300; font-display: swap; src: url('../fonts/Manrope-Light.ttf')      format('truetype'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/Manrope-Regular.ttf')    format('truetype'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 500; font-display: swap; src: url('../fonts/Manrope-Medium.ttf')     format('truetype'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/Manrope-SemiBold.ttf')   format('truetype'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/Manrope-Bold.ttf')       format('truetype'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 800; font-display: swap; src: url('../fonts/Manrope-ExtraBold.ttf')  format('truetype'); }
+
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+
+:root {
+  /* ---- Brand primitives (verbatim) ---- */
+  --mg-green:          #13BC64;
+  --mg-green-light:    #2ED47E;
+  --mg-green-dark:     #0FA855;
+  --mg-green-dim:      rgba(19, 188, 100, 0.12);
+  --mg-green-bdr:      rgba(19, 188, 100, 0.35);
+  --mg-green-glow:     rgba(19, 188, 100, 0.25);
+  --mg-black:          #000000;
+  --mg-dark:           #0A0E14;
+  --mg-dark-2:         #0D1117;
+  --mg-off-white:      #F7F5ED;
+  --mg-white:          #FFFFFF;
+  --mg-body:           #374151;
+  --mg-muted:          #6B7280;
+  --mg-border:         #E5E7EB;
+  --mg-yellow:         #FFC304;
+
+  /* ---- Green scale ---- */
+  --green-50:  #E7FAF0;
+  --green-100: #C5F2D8;
+  --green-200: #8FE6B2;
+  --green-300: #5BDB8F;
+  --green-400: #2ED47E;
+  --green-500: #13BC64;  /* ★ Firma */
+  --green-600: #0FA855;
+  --green-700: #097A3D;  /* AA-strict on white */
+  --green-800: #066B36;
+  --green-900: #024623;
+
+  /* ---- Yellow scale (accent · NPS / alerts) ---- */
+  --yellow-50:  #FFFAE0;
+  --yellow-100: #FFF1B0;
+  --yellow-200: #FFE066;
+  --yellow-300: #FFD33B;
+  --yellow-400: #FFC304;
+  --yellow-500: #D9A300;
+  --yellow-600: #A87E00;
+  --yellow-700: #7A5C00;
+
+  /* ---- Neutrals ---- */
+  --neutral-0:    #FFFFFF;
+  --neutral-50:   #F9FAFB;
+  --neutral-100:  #F3F4F6;
+  --neutral-150:  #E5E7EB;
+  --neutral-200:  #D1D5DB;
+  --neutral-300:  #9CA3AF;
+  --neutral-400:  #6B7280;
+  --neutral-500:  #4B5563;
+  --neutral-600:  #374151;
+  --neutral-700:  #1F2937;
+  --neutral-800:  #111827;
+  --neutral-900:  #0D1117;
+  --neutral-950:  #0A0E14;
+  --neutral-1000: #000000;
+
+  /* ---- State colors ---- */
+  --red-100: #FEE2E2;  --red-300: #FCA5A5;  --red-500: #EF4444;  --red-600: #DC2626;  --red-700: #B91C1C;
+  --amber-100: #FEF3C7; --amber-300: #FCD34D; --amber-500: #D97706; --amber-700: #92400E;
+  --blue-100: #DBEAFE;  --blue-300: #93C5FD;  --blue-500: #3B82F6;  --blue-700: #1D4ED8;
+
+  /* ---- Radius (v1.1 · geometric progression) ---- */
+  --mg-rsm:    4px;
+  --mg-rmd:    8px;
+  --mg-rlg:   16px;
+  --mg-rxl:   24px;
+  --mg-rfull: 9999px;
+
+  /* ---- Shadows (★ shgreen is the brand signature) ---- */
+  --mg-sh:      0 4px 16px rgba(0,0,0,0.06);
+  --mg-shlg:    0 12px 40px rgba(0,0,0,0.12);
+  --mg-shgreen: 0 8px 32px rgba(19,188,100,0.18);
+
+  /* ---- Spacing · 4px base ---- */
+  --sp-2:   2px;  --sp-4:   4px;  --sp-8:   8px;  --sp-12:  12px;
+  --sp-16: 16px;  --sp-20: 20px;  --sp-24: 24px;  --sp-32:  32px;
+  --sp-40: 40px;  --sp-48: 48px;  --sp-56: 56px;  --sp-64:  64px;
+  --sp-80: 80px;  --sp-96: 96px;  --sp-128: 128px;
+
+  /* ---- Stroke ---- */
+  --stk-1: 1px; --stk-15: 1.5px; --stk-2: 2px; --stk-3: 3px;
+
+  /* ---- Type ---- */
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ---- Semantic type tokens ---- */
+  --h-display-2xl: 800 72px/80px var(--font-sans);  /* tracking -2% */
+  --h-display-xl:  800 60px/68px var(--font-sans);  /* tracking -2% */
+  --h-display-lg:  700 48px/56px var(--font-sans);  /* tracking -1.5% */
+  --h-h1:          700 36px/44px var(--font-sans);  /* tracking -1% */
+  --h-h2:          700 30px/38px var(--font-sans);  /* tracking -.5% */
+  --h-h3:          600 24px/32px var(--font-sans);
+  --h-h4:          600 20px/28px var(--font-sans);
+  --h-h5:          600 18px/26px var(--font-sans);
+  --h-h6:          600 16px/24px var(--font-sans);
+  --t-body-lg:     400 18px/28px var(--font-sans);
+  --t-body-md:     400 16px/24px var(--font-sans);
+  --t-body-sm:     400 14px/20px var(--font-sans);
+  --t-label-md:    500 14px/20px var(--font-sans);
+  --t-label-sm:    500 12px/16px var(--font-sans);
+  --t-caption:     400 12px/16px var(--font-sans);
+  --t-overline:    600 12px/16px var(--font-sans);  /* tracking +8%, uppercase */
+  --t-mono-md:     400 14px/20px var(--font-mono);
+  --t-mono-sm:     400 12px/16px var(--font-mono);
+}
+
+/* ============================================================
+   Semantic aliases — Dark (default, dark-first)
+   ============================================================ */
+.theme-dark, [data-theme="dark"] {
+  --surface-page:         var(--neutral-950);
+  --surface-default:      var(--neutral-900);
+  --surface-subtle:       var(--neutral-800);
+  --surface-muted:        var(--neutral-700);
+  --surface-inverse:      var(--neutral-0);
+  --surface-brand:        var(--green-500);
+  --surface-brand-subtle: var(--green-800);
+
+  --text-primary:    var(--mg-off-white);
+  --text-secondary:  var(--neutral-200);
+  --text-tertiary:   var(--neutral-300);
+  --text-inverse:    var(--neutral-950);
+  --text-brand:      var(--green-400);
+  --text-on-brand:   var(--neutral-950);
+  --text-danger:     var(--red-300);
+  --text-warning:    var(--amber-300);
+  --text-success:    var(--green-300);
+  --text-info:       var(--blue-300);
+
+  --border-default: var(--neutral-700);
+  --border-strong:  var(--neutral-500);
+  --border-focus:   var(--green-400);
+  --border-brand:   var(--green-500);
+
+  --feedback-danger-bg:  #5C1A14;
+  --feedback-warning-bg: #78350F;
+  --feedback-success-bg: var(--green-800);
+  --feedback-info-bg:    #1E3A8A;
+
+  --focus-ring: 0 0 0 2px var(--surface-page), 0 0 0 4px var(--green-400);
+}
+
+/* ============================================================
+   Semantic aliases — Light
+   ============================================================ */
+.theme-light, [data-theme="light"] {
+  --surface-page:         var(--mg-off-white);
+  --surface-default:      var(--neutral-0);
+  --surface-subtle:       var(--neutral-50);
+  --surface-muted:        var(--neutral-100);
+  --surface-inverse:      var(--neutral-950);
+  --surface-brand:        var(--green-700);   /* AA strict on white */
+  --surface-brand-subtle: var(--green-50);
+
+  --text-primary:    var(--neutral-950);
+  --text-secondary:  var(--neutral-600);
+  --text-tertiary:   var(--neutral-400);
+  --text-inverse:    var(--neutral-0);
+  --text-brand:      var(--green-700);
+  --text-on-brand:   var(--neutral-0);
+  --text-danger:     var(--red-700);
+  --text-warning:    var(--amber-700);
+  --text-success:    var(--green-800);
+  --text-info:       var(--blue-700);
+
+  --border-default: var(--mg-border);
+  --border-strong:  var(--neutral-300);
+  --border-focus:   var(--green-700);
+  --border-brand:   var(--green-500);
+
+  --feedback-danger-bg:  var(--red-100);
+  --feedback-warning-bg: var(--amber-100);
+  --feedback-success-bg: var(--green-50);
+  --feedback-info-bg:    var(--blue-100);
+
+  --focus-ring: 0 0 0 2px var(--neutral-0), 0 0 0 4px var(--green-700);
+}
+
+/* ============================================================
+   Semantic type classes — use these in product.
+   ============================================================ */
+.type-d2xl { font: var(--h-display-2xl); letter-spacing: -0.02em; }
+.type-dxl  { font: var(--h-display-xl);  letter-spacing: -0.02em; }
+.type-dlg  { font: var(--h-display-lg);  letter-spacing: -0.015em; }
+.type-h1   { font: var(--h-h1);  letter-spacing: -0.01em; }
+.type-h2   { font: var(--h-h2);  letter-spacing: -0.005em; }
+.type-h3   { font: var(--h-h3);  letter-spacing: -0.0025em; }
+.type-h4   { font: var(--h-h4); }
+.type-h5   { font: var(--h-h5); }
+.type-h6   { font: var(--h-h6); }
+.type-blg  { font: var(--t-body-lg); }
+.type-bmd  { font: var(--t-body-md); }
+.type-bsm  { font: var(--t-body-sm); }
+.type-lbmd { font: var(--t-label-md); }
+.type-lbsm { font: var(--t-label-sm); }
+.type-cap  { font: var(--t-caption); }
+.type-over { font: var(--t-overline); letter-spacing: 0.08em; text-transform: uppercase; }
+.type-momd { font: var(--t-mono-md); letter-spacing: 0.01em; }
+.type-mosm { font: var(--t-mono-sm); letter-spacing: 0.02em; }
+.mono      { font-family: var(--font-mono); font-feature-settings: 'zero', 'ss01'; }
+
+html, body { font-family: var(--font-sans); }
